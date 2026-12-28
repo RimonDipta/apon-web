@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Suspense } from 'react';
 import { LoginForm } from '@/components/auth/LoginForm';
 
 export default function LoginPage() {
@@ -69,17 +69,20 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <LoginForm />
+            <Suspense
+              fallback={
+                <p className="text-xs text-ink-secondary">
+                  Loading sign-in form...
+                </p>
+              }
+            >
+              <LoginForm />
+            </Suspense>
           </div>
 
           <div className="mt-4 flex items-center justify-between px-1 text-xs text-ink-secondary">
-            <span>Phase 1 Foundation Shell</span>
-            <Link
-              href="/dashboard"
-              className="font-medium text-forest hover:underline"
-            >
-              Preview dashboard →
-            </Link>
+            <span>APON Health Platform</span>
+            <span>HTTP-Only Cookie Session</span>
           </div>
         </div>
       </section>

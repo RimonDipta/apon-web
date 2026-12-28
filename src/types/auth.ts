@@ -14,10 +14,14 @@ export interface BranchContext {
 
 export interface UserProfile {
   id: string;
-  fullName: string;
   email: string;
+  fullName: string;
+  phone?: string | null;
   role: UserRole;
-  branch: BranchContext | null;
+  isActive: boolean;
+  primaryBranch: BranchContext | null;
+  allowedBranches: BranchContext[];
+  permissions: string[];
 }
 
 export const ROLE_LABELS: Record<UserRole, string> = {
